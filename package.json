@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/build.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node scripts/check-ads.mjs && node scripts/check-blog.mjs",
+    "check:ads": "node scripts/check-ads.mjs",
+    "check:blog": "node scripts/check-blog.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",

@@ -62,3 +62,180 @@ html[data-theme="dark"] .horoscope-feature,html[data-theme="dark"] .horoscope-in
 html[data-theme="dark"] .horoscope-feature p,html[data-theme="dark"] .horoscope-intro p{color:#c5d5cb}
 html[data-theme="dark"] .horoscope-feature .eyebrow,html[data-theme="dark"] .horoscope-intro .eyebrow,html[data-theme="dark"] .horoscope-feature em,html[data-theme="dark"] .horoscope-intro em,html[data-theme="dark"] .horoscope-stars{color:#e3bd8b}
 html[data-theme="dark"] .horoscope-feature .button{background:#e3bd8b;color:#12241e}
+
+.article-share{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 18px}.article-share-actions{display:flex;gap:8px}.article-share-btn{display:grid;place-items:center;width:36px;height:36px;border:1px solid #c5ceba;border-radius:50%;background:transparent;color:var(--green);padding:0;flex-shrink:0}.article-share-btn:hover{border-color:#b58c58;color:#93703e;background:#f4f1e8}.article-share-status{font-size:13px;color:#586b61;margin:0;min-height:1.2em}.article-share-status:empty{display:none}
+html[data-theme="dark"] .article-share-btn{border-color:#3d5248;color:var(--green)}
+html[data-theme="dark"] .article-share-btn:hover{border-color:#e3bd8b;color:#e3bd8b;background:#1f2c27}
+html[data-theme="dark"] .article-share-status{color:#9aada3}
+
+/* Satirical advertising system */
+.ad-disclosure{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;color:#6a7a6f;background:#eef1ea;border:1px solid #d5dccf;border-radius:3px;padding:3px 8px;margin-bottom:10px}
+.ad-brand{display:block;font-size:13px;font-weight:700;color:#8a6a3e;margin:4px 0 0}
+.satire-card{position:relative;background:#fffdf8;border-color:#cfc7b4}
+.satire-card .news-card-copy{background:linear-gradient(180deg,#fffdf8 0%,#f7f2e8 100%)}
+.satire-card .ad-cta,.sidebar-ad .ad-cta{color:#8a6a3e;font-weight:700}
+.satire-card a:hover .ad-cta,.sidebar-ad-link:hover .ad-cta{text-decoration:underline}
+.article-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:36px;align-items:start;max-width:1240px}
+.article-layout .news-article{max-width:none;width:100%;padding-bottom:30px}
+.article-sidebar{position:sticky;top:96px;display:grid;gap:20px}
+.sidebar-ad{border:1px solid #d5dccf;border-radius:6px;background:#fffdf8;padding:14px;overflow:hidden}
+.sidebar-ad-link{display:block;color:inherit;text-decoration:none}
+.sidebar-ad-image{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:4px;margin-bottom:12px}
+.sidebar-ad-copy h3{font-size:18px;line-height:1.35;margin:8px 0;letter-spacing:-.2px}
+.sidebar-ad-copy p{font-size:14px;line-height:1.65;color:#4d6459;margin:0 0 12px}
+.sidebar-ad-placeholder{min-height:320px;background:#f3f5ef;border:1px dashed #cfd6c6}
+.sidebar-ad-mobile{display:none;margin:28px 0}
+.ad-page{padding-bottom:48px}
+.ad-page-hero{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center;margin:20px 0 36px}
+.ad-page-brand{font-size:14px;font-weight:700;color:var(--ad-accent,#8a6a3e);letter-spacing:.04em;margin:8px 0 0}
+.ad-page h1{font-size:clamp(34px,5vw,56px);line-height:1.15;letter-spacing:-1px;margin:12px 0}
+.ad-page-slogan{font-size:22px;color:#3d5649;margin:10px 0}
+.ad-page-tagline{font-size:15px;color:#6a7a6f;margin:0 0 14px}
+.ad-page-cover{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.ad-page-body{max-width:760px}
+.ad-page-lead{font-size:21px;line-height:1.7;color:#3d5649;margin-bottom:22px}
+.ad-page-body p{font-size:18px;line-height:1.9;margin:0 0 20px}
+.ad-page-body h2{font-size:28px;margin:34px 0 16px}
+.ad-page-body ul{padding-inline-start:28px;margin:0 0 24px}
+.ad-page-body li{margin:8px 0;font-size:17px;line-height:1.7}
+.ad-page-related{margin-top:48px}
+.ad-page-related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ad-page-related-card{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;border:1px solid #d5dccf;border-radius:6px;padding:12px;background:#fffdf8;color:inherit;text-decoration:none}
+.ad-page-related-card img{width:120px;height:80px;object-fit:cover;border-radius:4px}
+.ad-page-related-card strong{display:block;font-size:16px;line-height:1.4;margin-top:4px}
+html[data-theme="dark"] .ad-disclosure{background:#1f2c27;color:#9aada3;border-color:#2d3f37}
+html[data-theme="dark"] .satire-card,html[data-theme="dark"] .sidebar-ad,html[data-theme="dark"] .ad-page-related-card{background:#16211d;border-color:#3d5248}
+html[data-theme="dark"] .satire-card .news-card-copy{background:linear-gradient(180deg,#16211d 0%,#1a2621 100%)}
+html[data-theme="dark"] .sidebar-ad-copy p,html[data-theme="dark"] .ad-page-slogan,html[data-theme="dark"] .ad-page-lead{color:#9aada3}
+html[data-theme="dark"] .sidebar-ad-placeholder{background:#1f2c27;border-color:#3d5248}
+@media(max-width:1000px){
+  .article-layout{grid-template-columns:1fr;gap:0}
+  .article-sidebar{display:none}
+  .sidebar-ad-mobile{display:block}
+  .ad-page-hero{grid-template-columns:1fr;gap:22px}
+  .ad-page-related-grid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .ad-page-related-card{grid-template-columns:96px 1fr}
+  .ad-page-related-card img{width:96px;height:64px}
+  .sidebar-ad-copy h3{font-size:20px}
+}
+
+/* Advertisers buy space in the paper; each brings its own visual identity. */
+[data-advertiser]{--brand-bg:#f6f3eb;--brand-ink:#252b28;--brand-muted:#59645e;--brand-accent:#67512c;--brand-line:#d8d3c6;--brand-panel:#eeeadf;--brand-font:inherit}
+[data-advertiser="ferrenheit"]{--brand-bg:#140d0d;--brand-ink:#fff2de;--brand-muted:#d7bda5;--brand-accent:#edb478;--brand-line:#604437;--brand-panel:#241716;--brand-font:Georgia,'Times New Roman',serif}
+[data-advertiser="stam-ai"]{--brand-bg:#eae4d8;--brand-ink:#302a23;--brand-muted:#62584b;--brand-accent:#735435;--brand-line:#b9aa94;--brand-panel:#ded5c5;--brand-font:Georgia,'Times New Roman',serif}
+[data-advertiser="tap-water"]{--brand-bg:#0c2445;--brand-ink:#f7f7ec;--brand-muted:#c3d0e1;--brand-accent:#efcc73;--brand-line:#49617d;--brand-panel:#143358}
+[data-advertiser="approximately"]{--brand-bg:#eef0ff;--brand-ink:#282453;--brand-muted:#575579;--brand-accent:#5040a2;--brand-line:#c1bfdf;--brand-panel:#e1e2f5}
+[data-advertiser="banana-standards"]{--brand-bg:#f4f4f3;--brand-ink:#202020;--brand-muted:#5d5d5b;--brand-accent:#343432;--brand-line:#ccccc8;--brand-panel:#e8e8e5}
+[data-advertiser="rounding-council"]{--brand-bg:#f4f8fc;--brand-ink:#153858;--brand-muted:#48657c;--brand-accent:#1c5886;--brand-line:#bbcedf;--brand-panel:#e5eef6}
+/* Dark editions retain each advertiser’s materials and accent colors. */
+html[data-theme="dark"] [data-advertiser="ferrenheit"]{--brand-bg:#120e0d;--brand-ink:#f5e8d5;--brand-muted:#cdb69f;--brand-accent:#e6b786;--brand-line:#624c3c;--brand-panel:#211916}
+html[data-theme="dark"] [data-advertiser="stam-ai"]{--brand-bg:#211e19;--brand-ink:#eee5d6;--brand-muted:#c1b5a3;--brand-accent:#d5b183;--brand-line:#645847;--brand-panel:#302a23}
+html[data-theme="dark"] [data-advertiser="tap-water"]{--brand-bg:#101e32;--brand-ink:#edf1f7;--brand-muted:#b7c7db;--brand-accent:#e5c780;--brand-line:#495d77;--brand-panel:#192c45}
+html[data-theme="dark"] [data-advertiser="approximately"]{--brand-bg:#1d1c30;--brand-ink:#eeeaff;--brand-muted:#c0bada;--brand-accent:#c2b3ff;--brand-line:#5b527a;--brand-panel:#2a2741}
+html[data-theme="dark"] [data-advertiser="banana-standards"]{--brand-bg:#191a1b;--brand-ink:#eeeeeb;--brand-muted:#b8b9b5;--brand-accent:#dcddd5;--brand-line:#575955;--brand-panel:#26282a}
+html[data-theme="dark"] [data-advertiser="rounding-council"]{--brand-bg:#16222e;--brand-ink:#e8f0f8;--brand-muted:#b3c6d8;--brand-accent:#9ac8ed;--brand-line:#4a6479;--brand-panel:#203244}
+/* Specificity also preserves brand palettes when the surrounding newspaper is dark. */
+html [data-advertiser].satire-card,html [data-advertiser].sidebar-ad{background:var(--brand-bg);color:var(--brand-ink);border:1px solid var(--brand-line);border-radius:0;border-top:4px solid var(--brand-accent)}
+html [data-advertiser].satire-card .news-card-copy{background:var(--brand-bg);padding:26px}
+html [data-advertiser] .ad-disclosure{background:transparent;color:var(--brand-muted);border:1px solid var(--brand-line);border-radius:0;align-self:flex-start;font-size:12px;letter-spacing:0}
+html [data-advertiser] .ad-brand,html [data-advertiser] .ad-cta{color:var(--brand-accent)}
+html [data-advertiser] .ad-brand{font-size:14px;letter-spacing:.06em}
+html [data-advertiser].satire-card h3,html [data-advertiser].sidebar-ad h3{font-family:var(--brand-font);color:var(--brand-ink)}
+html [data-advertiser].satire-card p,html [data-advertiser].sidebar-ad p{color:var(--brand-muted)}
+[data-advertiser].satire-card .ad-cta{margin-top:auto}
+[data-advertiser="ferrenheit"].satire-card .news-card-copy{padding:32px}
+[data-advertiser="ferrenheit"].satire-card h3{font-size:29px;line-height:1.3;font-weight:400}
+[data-advertiser="stam-ai"].satire-card h3{font-weight:400;font-size:29px}
+[data-advertiser="approximately"].satire-card,[data-advertiser="approximately"].sidebar-ad{border-radius:18px}
+[data-advertiser="approximately"] .ad-cta{display:inline-block;border:1px solid var(--brand-line);border-radius:8px;padding:10px 14px;align-self:flex-start}
+[data-advertiser="banana-standards"].satire-card .ad-brand{letter-spacing:.18em}
+[data-advertiser="rounding-council"].satire-card .news-card-copy{background-image:repeating-linear-gradient(transparent,transparent 31px,color-mix(in srgb,var(--brand-ink) 4%,transparent) 31px,color-mix(in srgb,var(--brand-ink) 4%,transparent) 32px)}
+[data-advertiser].sidebar-ad{padding:16px}
+[data-advertiser] .sidebar-ad-image{border-radius:0}
+[data-advertiser] a:focus-visible{outline:3px solid var(--brand-accent);outline-offset:4px}
+/* Campaign pages have a poster, a readable story, and a separate product specification. */
+.ad-page[data-advertiser]{margin-top:28px;margin-bottom:48px;color:var(--brand-ink)}
+.ad-page[data-advertiser] .news-breadcrumb{color:var(--green);flex-wrap:wrap;line-height:1.7}
+.ad-page[data-advertiser] .ad-page-hero{background:var(--brand-bg);border:1px solid var(--brand-line);border-top:5px solid var(--brand-accent);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch;margin-bottom:0}
+.ad-page[data-advertiser] .ad-page-intro{padding:clamp(26px,4vw,60px);min-width:0;align-self:center}
+.ad-page[data-advertiser] .ad-page-brand{color:var(--brand-accent);font-size:18px;letter-spacing:.1em;font-weight:700}
+.ad-page[data-advertiser] .ad-page-edition{color:var(--brand-muted);font-size:12px;letter-spacing:.06em;margin:12px 0 24px}
+.ad-page[data-advertiser] h1{font-family:var(--brand-font);font-size:clamp(34px,4.2vw,62px);line-height:1.16;letter-spacing:-1.2px;margin:0 0 26px;text-wrap:balance;color:var(--brand-ink)}
+.ad-page[data-advertiser] .ad-page-lead{color:var(--brand-muted);font-size:19px;line-height:1.75;margin:0;max-width:38ch}
+.ad-page[data-advertiser] .ad-page-cover{height:100%;min-height:400px;aspect-ratio:auto;border-radius:0;object-fit:cover}
+.ad-page[data-advertiser] .ad-page-body{max-width:none;background:var(--brand-bg);border:1px solid var(--brand-line);border-top:0;padding:clamp(24px,4vw,60px)}
+.ad-page-details{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ad-page-story{min-width:0}
+.ad-page[data-advertiser] .ad-story>p{font-size:19px;line-height:1.95;color:var(--brand-ink);margin:0 0 24px}
+.ad-story blockquote{margin:34px 0;padding:6px 24px 6px 0;border-inline-start:3px solid var(--brand-accent)}
+.ad-page[data-advertiser] .ad-story blockquote p{font-family:var(--brand-font);font-size:clamp(24px,2.7vw,34px);line-height:1.5;color:var(--brand-ink);margin:0 0 12px;text-wrap:pretty}
+.ad-story blockquote p::before{content:'״'}
+.ad-story blockquote p::after{content:'״'}
+.ad-story cite{font-size:14px;color:var(--brand-muted);font-style:normal;line-height:1.8;display:block}
+.ad-specification{background:var(--brand-panel);border-top:3px solid var(--brand-accent);padding:26px}
+.ad-section-label{font-size:11px;color:var(--brand-muted);letter-spacing:.06em}
+.ad-page[data-advertiser] .ad-specification h2{font-size:25px;margin:12px 0 22px;color:var(--brand-ink)}
+.ad-specification ol{list-style:none;padding:0;margin:0}
+.ad-page[data-advertiser] .ad-specification li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;border-top:1px solid var(--brand-line);padding:16px 0;margin:0}
+.ad-specification li>span{font-size:12px;color:var(--brand-accent);font-variant-numeric:tabular-nums;padding-top:5px}
+.ad-page[data-advertiser] .ad-specification li p{font-size:16px;line-height:1.7;margin:0;color:var(--brand-ink)}
+.ad-brand-profile{margin-top:48px;padding-top:28px;border-top:1px solid var(--brand-line);max-width:760px}
+.ad-page[data-advertiser] .ad-brand-profile h2{font-family:var(--brand-font);font-size:30px;line-height:1.4;margin:16px 0;color:var(--brand-ink)}
+.ad-page[data-advertiser] .ad-brand-profile>p{color:var(--brand-muted)}
+.ad-page[data-advertiser] .ad-brand-profile .ad-page-brand{color:var(--brand-accent)}
+.ad-page[data-advertiser] .ad-page-tagline{text-align:start;font-size:14px;letter-spacing:.12em}
+.ad-page[data-advertiser] .news-breadcrumb a:focus-visible{outline-color:var(--green)}
+.ad-page[data-advertiser] .ad-page-related h2{color:var(--brand-ink)}
+.ad-page[data-advertiser] .ad-page-related-card{background:var(--brand-panel);border-color:var(--brand-line);color:var(--brand-ink);border-radius:0;grid-template-columns:96px minmax(0,1fr)}
+.ad-page[data-advertiser] .ad-page-related-card img{width:96px;height:80px;border-radius:0}
+/* Brand-specific composition, beyond a change of color. */
+.ad-page[data-advertiser="ferrenheit"] h1{font-weight:400;font-size:clamp(40px,4.8vw,72px)}
+.ad-page[data-advertiser="ferrenheit"] .ad-page-intro{padding-block:72px}
+.ad-page[data-advertiser="ferrenheit"] .ad-page-brand{letter-spacing:.2em}
+.ad-page[data-advertiser="ferrenheit"] .ad-specification{background:transparent;border:1px solid var(--brand-line)}
+.ad-page[data-advertiser="stam-ai"] h1,.ad-page[data-advertiser="stam-ai"] .ad-brand-profile h2{font-weight:400}
+.ad-page[data-advertiser="stam-ai"] .ad-page-hero{border-top-width:1px}
+.ad-page[data-advertiser="stam-ai"] .ad-specification{background:transparent;border:1px solid var(--brand-line)}
+.ad-page[data-advertiser="tap-water"] .ad-page-brand{border-bottom:2px solid var(--brand-accent);padding-bottom:18px}
+.ad-page[data-advertiser="approximately"] .ad-page-hero{border-radius:24px 24px 0 0;overflow:hidden}
+.ad-page[data-advertiser="approximately"] .ad-page-body{border-radius:0 0 24px 24px}
+.ad-page[data-advertiser="approximately"] .ad-specification,.ad-page[data-advertiser="approximately"] .ad-page-related-card{border-radius:14px}
+.ad-page[data-advertiser="banana-standards"] .ad-page-hero{border-top-width:1px}
+.ad-page[data-advertiser="banana-standards"] .ad-page-brand{letter-spacing:.22em}
+.ad-page[data-advertiser="banana-standards"] .ad-specification{background:transparent}
+.ad-page[data-advertiser="rounding-council"] .ad-specification{border:1px solid var(--brand-line);border-top:5px solid var(--brand-accent);background:repeating-linear-gradient(var(--brand-bg),var(--brand-bg) 31px,var(--brand-panel) 31px,var(--brand-panel) 32px)}
+.ad-page[data-advertiser="rounding-council"] .ad-specification li>span{border:1px solid var(--brand-line);align-self:start;text-align:center;padding:2px}
+@media(max-width:1000px){
+  .ad-page[data-advertiser] .ad-page-hero{grid-template-columns:1fr}
+  .ad-page[data-advertiser] .ad-page-cover{height:auto;min-height:0;aspect-ratio:3/2;object-fit:cover}
+  .ad-page[data-advertiser="ferrenheit"] .ad-page-intro{padding-block:40px}
+  .ad-page-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .article-body .sidebar-ad-mobile{margin:36px 0;padding:14px;font-size:16px}
+  .sidebar-ad-mobile .sidebar-ad-link{display:grid;grid-template-columns:minmax(140px,.8fr) minmax(0,1.2fr);gap:20px;align-items:center}
+  .sidebar-ad-mobile .sidebar-ad-image{aspect-ratio:3/2;height:auto;margin:0}
+  .sidebar-ad-mobile .sidebar-ad-copy h3{font-size:23px;margin:8px 0;line-height:1.35}
+  .sidebar-ad-mobile .sidebar-ad-copy p{font-size:14px;line-height:1.6;margin-bottom:10px;white-space:normal}
+  .sidebar-ad-mobile .ad-cta{font-size:14px;padding:0;border:0}
+}
+@media(max-width:700px){
+  .ad-page-details{grid-template-columns:1fr;gap:28px}
+  .ad-page[data-advertiser]{margin-top:16px}
+  .ad-page[data-advertiser] h1{letter-spacing:-.5px}
+  .ad-page[data-advertiser] .ad-page-intro{padding:28px 24px}
+  .ad-page[data-advertiser] .ad-page-body{padding:28px 22px}
+  .ad-page[data-advertiser] .ad-page-lead{font-size:18px}
+  .ad-page[data-advertiser] .ad-story>p{font-size:18px}
+  .ad-page-related-grid{grid-template-columns:1fr}
+  .ad-brand-profile{margin-top:32px}
+  .ad-specification{padding:22px}
+}
+@media(max-width:480px){
+  .sidebar-ad-mobile .sidebar-ad-link{grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start}
+  .sidebar-ad-mobile .sidebar-ad-copy h3{font-size:20px;margin-top:6px}
+  .sidebar-ad-mobile .sidebar-ad-copy p{display:none}
+  .sidebar-ad-mobile .ad-brand{font-size:12px}
+  .sidebar-ad-mobile .sidebar-ad-image{margin-top:5px}
+  .sidebar-ad-mobile .ad-cta{display:block;line-height:1.5;font-size:13px}
+}

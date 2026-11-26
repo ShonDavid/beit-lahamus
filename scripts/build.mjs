@@ -6,13 +6,15 @@ import { blogMetadata } from '../src/blogMetadata.js';
 
 // Import JSON through fs so the build script also works on Node 20.
 const articles = JSON.parse(await readFile(new URL('../src/articles.json', import.meta.url), 'utf8'));
+const ads = JSON.parse(await readFile(new URL('../src/ads.json', import.meta.url), 'utf8'));
+const adPaths = ads.campaigns.filter(item => item.active).map(item => `/ads/${item.advertiserId}/${item.slug}`);
 await build();
 await build({ build: { ssr: 'src/render.jsx', outDir: 'node_modules/.cache/blog-ssr', emptyOutDir: true } });
 const { render } = await import(pathToFileURL(resolve('node_modules/.cache/blog-ssr/render.js')));
 const template = await readFile('dist/index.html', 'utf8');
 const origin = new URL(template.match(/rel="canonical" href="([^"]+)"/)[1]).origin;
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-for (const pathname of ['/', '/blog', '/blog/horoscope', ...articles.map(article => `/blog/${article.slug}`)]) {
+for (const pathname of ['/', '/blog', '/blog/horoscope', ...articles.map(article => `/blog/${article.slug}`), ...adPaths]) {
   let html = template.replace('<div id="root"></div>', `<div id="root">${render(pathname)}</div>`);
   const data = blogMetadata(pathname);
   if (data) {
@@ -38,4 +40,4 @@ for (const pathname of ['/', '/blog', '/blog/horoscope', ...articles.map(article
   await mkdir(directory, { recursive: true });
   await writeFile(`${directory}/index.html`, html);
 }
-console.log(`Prerendered homepage, blog index, horoscope, and ${articles.length} articles.`);
+console.log(`Prerendered homepage, blog index, horoscope, ${articles.length} articles, and ${adPaths.length} ad pages.`);

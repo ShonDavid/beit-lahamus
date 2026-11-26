@@ -1,6 +1,31 @@
 import articles from './articles.json' with { type: 'json' };
+import { getCampaignByRoute, getAdvertiser } from './adSelection.js';
 
 export function blogMetadata(pathname) {
+  const normalized = pathname.replace(/\/$/, '') || '/';
+  if (normalized.startsWith('/ads/')) {
+    const parts = normalized.split('/').filter(Boolean);
+    const campaign = parts.length >= 3 ? getCampaignByRoute(parts[1], parts[2]) : null;
+    const advertiser = campaign ? getAdvertiser(campaign.advertiserId) : null;
+    if (!campaign || !advertiser) {
+      return {
+        title: 'הקמפיין לא נמצא | בית לחמוס',
+        description: 'הפרסומת שחיפשתם אינה זמינה.',
+        path: normalized, image: articles[0].coverImage, imageAlt: articles[0].coverAlt,
+        type: 'website', imageWidth: 1536, imageHeight: 1024,
+      };
+    }
+    return {
+      title: `${campaign.campaignName} · ${advertiser.name} | בית לחמוס`,
+      description: campaign.description,
+      path: `/ads/${campaign.advertiserId}/${campaign.slug}`,
+      image: campaign.landscapeImage,
+      imageAlt: campaign.landscapeAlt,
+      type: 'website',
+      imageWidth: 1536,
+      imageHeight: 1024,
+    };
+  }
   if (pathname !== '/blog' && !pathname.startsWith('/blog/')) return null;
   const article = articles.find(item => pathname.replace(/\/$/, '') === `/blog/${item.slug}`);
   const index = pathname.replace(/\/$/, '') === '/blog';

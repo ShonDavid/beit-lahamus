@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
+import { nativeAdCountFor } from '../src/adSelection.js';
 
 const articles = JSON.parse(await readFile('src/articles.json', 'utf8'));
 const home = await readFile('dist/index.html', 'utf8');
 const index = await readFile('dist/blog/index.html', 'utf8');
 assert.ok(articles.length >= 10);
 assert.equal(new Set(articles.map(article => article.slug)).size, articles.length);
-assert.equal((home.match(/class="news-card"/g) || []).length, 3);
-assert.equal((index.match(/class="news-card"/g) || []).length, articles.length);
+assert.equal((home.match(/class="news-card[\s"]/g) || []).length, 3);
+assert.equal((index.match(/class="news-card[\s"]/g) || []).length, articles.length + nativeAdCountFor(articles.length));
 assert.equal((index.match(/id="satire-disclosure"/g) || []).length, 1);
 assert.match(index, /class="news-lead"/);
 const text = html => html.replace(/<[^>]*>/g, '').replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#x27;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replace(/\s+/g, ' ').trim();
@@ -20,7 +21,7 @@ for (const article of articles) {
   assert.ok(html.includes(`content="https://beit-lahamus.web.app${article.coverImage}"`));
   assert.ok(html.includes('property="og:type" content="article"'));
   assert.ok(html.includes('property="article:published_time"'));
-  assert.equal((html.match(/class="news-card"/g) || []).length, 3);
+  assert.equal((html.match(/class="news-card[\s"]/g) || []).length, 3);
   assert.equal((html.match(/data-amount=/g) || []).length, 4);
   assert.ok(html.includes('נוצר על ידי שון דוד'));
   assert.ok(html.includes('dir="rtl"'));
