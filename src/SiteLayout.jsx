@@ -13,7 +13,8 @@ export function SiteHeader({ menuOpen, menuRef }) {
 		<a className="brand" href="/"><span className="brand-mark">ב</span><span>בית לחמוס<small>בית קטן. שליחות ארוכה.</small></span></a>
 		<button aria-controls="main-nav" className="menu-toggle" ref={menuRef} aria-expanded={menuOpen} aria-label={menuOpen ? 'סגירת תפריט' : 'פתיחת תפריט'}>תפריט</button>
 		<nav aria-label="ניווט ראשי" id="main-nav" className={menuOpen ? 'is-open' : ''}>
-			<a className="nav-news" href="/blog">חמוס היום <span className="nav-new">חדש</span></a>
+			<a className="nav-news" href="/quizzes">שאלוני אישיות <span className="nav-new">חדש</span></a>
+			<a href="/blog">חמוס היום</a>
 			<a href="/#ferrets">החמוסים שלנו</a>
 			<a href="/#story">סיפורי הצלה</a>
 			<a href="/#about">עלינו</a>

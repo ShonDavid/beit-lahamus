@@ -4,6 +4,7 @@ import App from './App.jsx';
 import { ThemeProvider } from './theme.jsx';
 import './styles.css';
 import './blog.css';
+import './quiz.css';
 const root = document.getElementById('root');
 const app = <React.StrictMode><ThemeProvider><App /></ThemeProvider></React.StrictMode>;
 if (root.hasChildNodes()) hydrateRoot(root, app);

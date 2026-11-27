@@ -5,8 +5,8 @@
 
 .nav-news{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.nav-new{font-size:10px;background:#173d36;color:#fff;padding:2px 6px;border-radius:3px}.news-article .news-breadcrumb{display:flex;font-size:14px}.news-article .news-breadcrumb a{padding:0}.news-article .news-breadcrumb{border:0}.article-body p{white-space:pre-line}@media(max-width:650px){header .nav-news{display:flex}}
 
-/* The fifth navigation link needs the compact menu on tablets too. */
-@media (max-width: 1000px) {
+/* Extra nav item (quizzes) needs the compact menu sooner on tablets. */
+@media (max-width: 1180px) {
   header { gap: 12px; flex-wrap: wrap; height: auto; min-height: 80px; padding-top: 15px; padding-bottom: 15px; }
   .menu-toggle { display: block; margin-right: auto; }
   header > .small { margin-right: auto; }
@@ -57,7 +57,7 @@ html[data-theme="dark"] .horoscope-share summary small,html[data-theme="dark"] .
 html[data-theme="dark"] .share-options{border-top-color:#2d3f37}
 html[data-theme="dark"] .share-option-grid>a,html[data-theme="dark"] .share-option-grid>button{background:#0e1613;border-color:#2d3f37;color:var(--green)}
 html[data-theme="dark"] .article-body blockquote{background:#1f2c27;color:var(--green);border-color:#b58c58}
-@media(max-width:1000px){html[data-theme="dark"] header nav{border-top-color:#2d3f37}}
+@media(max-width:1180px){html[data-theme="dark"] header nav{border-top-color:#2d3f37}}
 html[data-theme="dark"] .horoscope-feature,html[data-theme="dark"] .horoscope-intro{background:#15241f;color:#e7efe9}
 html[data-theme="dark"] .horoscope-feature p,html[data-theme="dark"] .horoscope-intro p{color:#c5d5cb}
 html[data-theme="dark"] .horoscope-feature .eyebrow,html[data-theme="dark"] .horoscope-intro .eyebrow,html[data-theme="dark"] .horoscope-feature em,html[data-theme="dark"] .horoscope-intro em,html[data-theme="dark"] .horoscope-stars{color:#e3bd8b}

@@ -1,8 +1,72 @@
 import articles from './articles.json' with { type: 'json' };
 import { getCampaignByRoute, getAdvertiser } from './adSelection.js';
+import { getQuizBySlug, getPersonalityBySlug } from './quizzes/registry.js';
 
 export function blogMetadata(pathname) {
   const normalized = pathname.replace(/\/$/, '') || '/';
+  if (normalized === '/quizzes' || normalized.startsWith('/quizzes/')) {
+    const parts = normalized.split('/').filter(Boolean);
+    if (parts.length === 1) {
+      return {
+        title: 'שאלוני אישיות | בית לחמוס',
+        description: 'באמצעות סדרת שאלוני האישיות של בית לחמוס, תוכלו לבחון את עצמכם במגוון תחומי חיים ולהבין אילו תהליכים אישיים עוד נדרשים לפני שקילת גידול חמוס.',
+        path: '/quizzes',
+        image: '/assets/quizzes/relationship-cover.jpg',
+        imageAlt: 'זוג יושב יחד בסלון חם ומעוצב',
+        type: 'website',
+        imageWidth: 1536,
+        imageHeight: 1024,
+      };
+    }
+    const quiz = getQuizBySlug(parts[1]);
+    if (!quiz) {
+      return {
+        title: 'השאלון לא נמצא | בית לחמוס',
+        description: 'השאלון שחיפשתם אינו זמין כרגע.',
+        path: normalized,
+        image: '/assets/quizzes/relationship-cover.jpg',
+        imageAlt: 'שאלוני אישיות בבית לחמוס',
+        type: 'website',
+        imageWidth: 1536,
+        imageHeight: 1024,
+      };
+    }
+    if (parts[2] === 'results' && parts[3]) {
+      const personality = getPersonalityBySlug(quiz, parts[3]);
+      if (!personality) {
+        return {
+          title: 'התוצאה לא נמצאה | בית לחמוס',
+          description: 'עמוד התוצאה שחיפשתם אינו זמין.',
+          path: normalized,
+          image: quiz.coverImage,
+          imageAlt: quiz.coverAlt,
+          type: 'website',
+          imageWidth: quiz.coverWidth,
+          imageHeight: quiz.coverHeight,
+        };
+      }
+      return {
+        title: `${personality.title} | ${quiz.title} | בית לחמוס`,
+        description: personality.summary,
+        path: `${quiz.resultPathPrefix}/${personality.slug}`,
+        image: personality.image,
+        imageAlt: personality.imageAlt,
+        type: 'website',
+        imageWidth: 1536,
+        imageHeight: 1024,
+      };
+    }
+    return {
+      title: `${quiz.title} | בית לחמוס`,
+      description: quiz.shortDescription,
+      path: `/quizzes/${quiz.slug}`,
+      image: quiz.coverImage,
+      imageAlt: quiz.coverAlt,
+      type: 'website',
+      imageWidth: quiz.coverWidth || 1536,
+      imageHeight: quiz.coverHeight || 1024,
+    };
+  }
   if (normalized.startsWith('/ads/')) {
     const parts = normalized.split('/').filter(Boolean);
     const campaign = parts.length >= 3 ? getCampaignByRoute(parts[1], parts[2]) : null;

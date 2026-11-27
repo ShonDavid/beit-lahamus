@@ -55,8 +55,8 @@ html[data-theme="dark"] .bad{color:#e07a64}
 html[data-theme="dark"] .warn{color:#d4a874}
 html[data-theme="dark"] h2 em{color:#d4a874}
 @media(max-width:650px){html[data-theme="dark"] header nav{border-top-color:#2d3f37}}
-@media(max-width:1000px){html[data-theme="dark"] header nav{border-top-color:#2d3f37}}
-@media(max-width:1000px){
+@media(max-width:1180px){html[data-theme="dark"] header nav{border-top-color:#2d3f37}}
+@media(max-width:1180px){
 	.theme-toggle--header{display:none}
 	.theme-toggle--menu{display:flex;width:100%;margin-top:8px;padding:14px 12px;border-top:1px solid #d0d8cb;font-size:16px}
 	.header-actions .button.small,header .button.small{margin-right:auto}

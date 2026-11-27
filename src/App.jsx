@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Page from './Page.jsx';
 import BlogPage from './Blog.jsx';
 import AdvertiserPage from './AdvertiserPage.jsx';
+import QuizzesPage from './Quizzes.jsx';
 import { updateBlogMetadata } from './blogMetadata.js';
 import { profiles, rescueStories, footerContent, paypalMe, paypalClientId } from './content.js';
 import { themedAsset, useTheme } from './theme.jsx';
@@ -99,7 +100,11 @@ function PaymentDialog({ amount, onClose }) {
 
 export default function App({ pathname = window.location.pathname }) {
 	useEffect(() => {
-		if (pathname === '/blog' || pathname.startsWith('/blog/') || pathname === '/ads' || pathname.startsWith('/ads/')) {
+		if (
+			pathname === '/blog' || pathname.startsWith('/blog/')
+			|| pathname === '/ads' || pathname.startsWith('/ads/')
+			|| pathname === '/quizzes' || pathname.startsWith('/quizzes/')
+		) {
 			updateBlogMetadata(pathname);
 		}
 	}, [pathname]);
@@ -151,8 +156,9 @@ export default function App({ pathname = window.location.pathname }) {
 	}
 	const isBlog = pathname === '/blog' || pathname.startsWith('/blog/');
 	const isAd = pathname === '/ads' || pathname.startsWith('/ads/');
+	const isQuiz = pathname === '/quizzes' || pathname.startsWith('/quizzes/');
 	return <>
-		<div onClick={handleAction}>{isAd ? <AdvertiserPage {...{pathname, menuOpen, menuRef}} /> : isBlog ? <BlogPage {...{pathname, menuOpen, menuRef}} /> : <Page {...{menuOpen, menuRef, videoRef, videoPaused, setVideoPaused}} />}</div>
+		<div onClick={handleAction}>{isQuiz ? <QuizzesPage {...{pathname, menuOpen, menuRef}} /> : isAd ? <AdvertiserPage {...{pathname, menuOpen, menuRef}} /> : isBlog ? <BlogPage {...{pathname, menuOpen, menuRef}} /> : <Page {...{menuOpen, menuRef, videoRef, videoPaused, setVideoPaused}} />}</div>
 		{content && <Dialog id="modal" titleId="modal-title" descriptionId="modal-body" onClose={() => setContent(null)}>
 			<span className="eyebrow green">{content[0]}</span><h2 id="modal-title">{content[1]}</h2><p id="modal-body">{content[2]}</p>
 			<button className="button" onClick={() => setContent(null)}>סגירה</button>

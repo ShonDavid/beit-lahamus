@@ -7,9 +7,11 @@
     "dev": "vite",
     "build": "node scripts/build.mjs",
     "preview": "vite preview",
-    "test": "node scripts/check-ads.mjs && node scripts/check-blog.mjs",
+    "test": "node scripts/check-ads.mjs && node scripts/check-blog.mjs && node scripts/check-quizzes.mjs",
     "check:ads": "node scripts/check-ads.mjs",
-    "check:blog": "node scripts/check-blog.mjs"
+    "check:blog": "node scripts/check-blog.mjs",
+    "check:quizzes": "node scripts/check-quizzes.mjs",
+    "test:quiz-scoring": "node scripts/validate-quiz-scoring.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
