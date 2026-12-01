@@ -8,8 +8,9 @@ import {
   clearProgress,
   hasIncompleteProgress,
 } from './quizzes/persistence.js';
-import { scoreQuiz } from './quizzes/scoring.js';
+import { scoreQuiz, allQuestionsAnswered } from './quizzes/scoring.js';
 import { selectAnalysisFragments, primarySupplementaryNote } from './quizzes/analysis.js';
+import { processingSchedule } from './quizzes/processing.js';
 import {
   buildShareMessage,
   publicResultUrl,
@@ -135,6 +136,13 @@ function selectedIdsInOrder(quiz, selectedAnswerIds) {
     .filter(Boolean);
 }
 
+function buildResultAnalysis(quiz, selected, scored) {
+  if (quiz.resultPresentation?.showPersonalAnalysis === false) {
+    return { fragments: [], narrative: '' };
+  }
+  return selectAnalysisFragments(quiz, selected, scored.personality, scored.normalizedScores);
+}
+
 function QuizExperience({ quiz }) {
   const [phase, setPhase] = useState('intro');
   const [progress, setProgress] = useState(() => createEmptyProgress(quiz));
@@ -157,7 +165,7 @@ function QuizExperience({ quiz }) {
       const selected = selectedIdsInOrder(quiz, stored.selectedAnswerIds);
       if (selected.length === quiz.questions.length) {
         const scored = scoreQuiz(quiz, selected);
-        const fragments = selectAnalysisFragments(quiz, selected, scored.personality, scored.normalizedScores);
+        const fragments = buildResultAnalysis(quiz, selected, scored);
         setProgress(stored);
         setResult(scored);
         setAnalysis(fragments);
@@ -189,24 +197,18 @@ function QuizExperience({ quiz }) {
   const answerFingerprint = quiz.questions.map((q) => progress.selectedAnswerIds[q.id] || '').join('|');
 
   useEffect(() => {
-    if (phase !== 'processing') return;
+    if (phase !== 'processing') return undefined;
     const selectedMap = { ...progress.selectedAnswerIds };
-    const messages = [...quiz.processingMessages];
-    const seed = answerFingerprint.length % Math.min(4, messages.length);
-    const chosen = messages.slice(seed, seed + 4);
-    while (chosen.length < 3 && chosen.length < messages.length) {
-      chosen.push(messages[chosen.length % messages.length]);
-    }
-    let index = 0;
-    setProcessingMessage(chosen[0]);
-    const interval = setInterval(() => {
-      index = (index + 1) % chosen.length;
-      setProcessingMessage(chosen[index]);
-    }, 700);
-    const timeout = setTimeout(() => {
+    const schedule = processingSchedule(quiz);
+
+    const finish = () => {
+      if (!allQuestionsAnswered(quiz, selectedMap)) {
+        setPhase('question');
+        return;
+      }
       const selected = selectedIdsInOrder(quiz, selectedMap);
       const scored = scoreQuiz(quiz, selected);
-      const fragments = selectAnalysisFragments(quiz, selected, scored.personality, scored.normalizedScores);
+      const fragments = buildResultAnalysis(quiz, selected, scored);
       const note = primarySupplementaryNote(quiz, scored.normalizedScores, selected);
       const nextProgress = {
         quizId: quiz.id,
@@ -225,7 +227,33 @@ function QuizExperience({ quiz }) {
       saveProgress(quiz, nextProgress);
       trackQuizEvent('quiz_completed', { quizId: quiz.id, resultId: scored.personality.id });
       setPhase('result');
-    }, 2600);
+    };
+
+    let interval;
+    if (schedule.mode === 'sequential') {
+      const frames = schedule.frames;
+      let index = 0;
+      setProcessingMessage(frames[0]?.text || '');
+      interval = setInterval(() => {
+        index += 1;
+        if (index < frames.length) setProcessingMessage(frames[index].text);
+      }, schedule.stepMs);
+    } else {
+      const messages = schedule.messages;
+      const seed = answerFingerprint.length % Math.min(4, messages.length);
+      const chosen = messages.slice(seed, seed + 4);
+      while (chosen.length < 3 && chosen.length < messages.length) {
+        chosen.push(messages[chosen.length % messages.length]);
+      }
+      let index = 0;
+      setProcessingMessage(chosen[0]);
+      interval = setInterval(() => {
+        index = (index + 1) % chosen.length;
+        setProcessingMessage(chosen[index]);
+      }, schedule.stepMs);
+    }
+
+    const timeout = setTimeout(finish, schedule.durationMs);
     return () => {
       clearInterval(interval);
       clearTimeout(timeout);
@@ -243,6 +271,8 @@ function QuizExperience({ quiz }) {
     setProgress(empty);
     setResult(null);
     setAnalysis(null);
+    setLavaNote('');
+    setShareMessage('');
     setShareStatus('');
     setDownloadStatus('');
     trackQuizEvent('quiz_restarted', { quizId: quiz.id });
@@ -270,6 +300,7 @@ function QuizExperience({ quiz }) {
     const index = progress.currentQuestionIndex;
     if (!progress.selectedAnswerIds[quiz.questions[index].id]) return;
     if (index >= quiz.questions.length - 1) {
+      if (!allQuestionsAnswered(quiz, progress.selectedAnswerIds)) return;
       setPhase('processing');
       return;
     }
@@ -387,6 +418,7 @@ function QuizExperience({ quiz }) {
           </div>
           <div className="quiz-question-layout">
             <div className="quiz-question-main">
+              {question.title && <p className="quiz-scenario">{question.title}</p>}
               <h2 id="quiz-question-title" tabIndex={-1} ref={questionHeadingRef}>{question.text}</h2>
               <div
                 className="quiz-answers"
@@ -462,6 +494,69 @@ function QuizExperience({ quiz }) {
   );
 }
 
+function metricPercent(value) {
+  const parsed = Number.parseInt(String(value), 10);
+  if (Number.isNaN(parsed)) return 0;
+  return Math.min(100, Math.max(0, parsed));
+}
+
+function ResearchFindings({ quiz, personality }) {
+  const presentation = quiz.resultPresentation || {};
+  const copy = resultCopy(quiz);
+  const metrics = [
+    ...(presentation.accuracy
+      ? [{ label: presentation.accuracy.label, value: personality.accuracy || presentation.accuracy.value }]
+      : []),
+    ...(personality.additionalMetrics || []),
+  ];
+  const paragraphs = personality.paragraphs.filter((paragraph) => paragraph !== personality.summary);
+  return (
+    <>
+      <section className="quiz-result-section" aria-labelledby="quiz-profile-title">
+        <h2 id="quiz-profile-title">{copy.profileTitle}</h2>
+        {(paragraphs.length ? paragraphs : personality.paragraphs).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      </section>
+
+      {metrics.length > 0 && (
+        <section className="quiz-result-section" aria-labelledby="quiz-dims-title">
+          <h2 id="quiz-dims-title">{copy.dimensionsTitle}</h2>
+          <div className="quiz-meters">
+            {metrics.map((metric) => {
+              const percent = metricPercent(metric.value);
+              return (
+                <div key={metric.label} className="quiz-meter">
+                  <div className="quiz-meter-label">
+                    <strong>{metric.label}</strong>
+                    <span>{metric.value}</span>
+                  </div>
+                  <div
+                    className="quiz-meter-track"
+                    role="meter"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={percent}
+                    aria-label={metric.label}
+                  >
+                    <div style={{ width: `${percent}%` }} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {personality.conclusion && (
+        <section className="quiz-result-section quiz-quote" aria-labelledby="quiz-quote-title">
+          <h2 id="quiz-quote-title">{presentation.conclusionLabel || copy.quoteTitle}</h2>
+          <blockquote>{personality.conclusion}</blockquote>
+        </section>
+      )}
+      {presentation.methodologyNote && <p className="quiz-method-note">{presentation.methodologyNote}</p>}
+    </>
+  );
+}
+
 function PrivateResult({
   quiz,
   result,
@@ -479,6 +574,7 @@ function PrivateResult({
 }) {
   const personality = result.personality;
   const copy = resultCopy(quiz);
+  const research = quiz.resultPresentation?.variant === 'research';
   const meterDimensions = getQuizMeterDimensions(quiz);
   const supplementaryDimensions = getQuizSupplementaryDimensions(quiz);
   const dimensionLabels = getQuizDimensionLabels(quiz);
@@ -487,7 +583,9 @@ function PrivateResult({
       <div className="quiz-result-hero">
         <span className="eyebrow green">תוצאות האבחון</span>
         <h1>{personality.title}</h1>
-        <p className="quiz-result-summary">{personality.summary}</p>
+        {quiz.resultPresentation?.showSummary !== false && (
+          <p className="quiz-result-summary">{personality.summary}</p>
+        )}
         <QuizImage
           src={personality.image}
           alt={personality.imageAlt}
@@ -496,6 +594,8 @@ function PrivateResult({
         />
       </div>
 
+      {research ? <ResearchFindings quiz={quiz} personality={personality} /> : (
+      <>
       <section className="quiz-result-section" aria-labelledby="quiz-profile-title">
         <h2 id="quiz-profile-title">{copy.profileTitle}</h2>
         {personality.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -568,6 +668,8 @@ function PrivateResult({
         <h2 id="quiz-quote-title">{copy.quoteTitle}</h2>
         <blockquote>{personality.quote}</blockquote>
       </section>
+      </>
+      )}
 
       <section className="quiz-result-section quiz-share" aria-labelledby="quiz-share-title">
         <h2 id="quiz-share-title">שיתוף התוצאה</h2>
@@ -635,6 +737,7 @@ function PrivateResult({
 }
 
 function PublicResult({ quiz, personality }) {
+  const research = quiz.resultPresentation?.variant === 'research';
   return (
     <article className="wrap quiz-page quiz-public-result">
       <nav className="news-breadcrumb" aria-label="מיקום באתר">
@@ -647,7 +750,9 @@ function PublicResult({ quiz, personality }) {
       <div className="quiz-result-hero">
         <span className="eyebrow green">{quiz.publicResultEyebrow || 'טיפוס אישיות'}</span>
         <h1>{personality.title}</h1>
-        <p className="quiz-result-summary">{personality.summary}</p>
+        {quiz.resultPresentation?.showSummary !== false && (
+          <p className="quiz-result-summary">{personality.summary}</p>
+        )}
         <QuizImage
           src={personality.image}
           alt={personality.imageAlt}
@@ -655,21 +760,25 @@ function PublicResult({ quiz, personality }) {
           loading="eager"
         />
       </div>
-      <section className="quiz-result-section">
-        {personality.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-      </section>
-      <section className="quiz-result-section">
-        <h2>{quiz.publicStrengthsTitle || 'נקודות החוזקה'}</h2>
-        <ul>{personality.strengths.map((item) => <li key={item}>{item}</li>)}</ul>
-      </section>
-      <section className="quiz-result-section">
-        <h2>נקודות שכדאי לשים לב אליהן</h2>
-        <ul>{personality.challenges.map((item) => <li key={item}>{item}</li>)}</ul>
-      </section>
-      <section className="quiz-quote quiz-result-section">
-        <h2>{quiz.publicQuoteTitle || 'המשפט שמסכם את הגישה'}</h2>
-        <blockquote>{personality.quote}</blockquote>
-      </section>
+      {research ? <ResearchFindings quiz={quiz} personality={personality} /> : (
+        <>
+          <section className="quiz-result-section">
+            {personality.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </section>
+          <section className="quiz-result-section">
+            <h2>{quiz.publicStrengthsTitle || 'נקודות החוזקה'}</h2>
+            <ul>{personality.strengths.map((item) => <li key={item}>{item}</li>)}</ul>
+          </section>
+          <section className="quiz-result-section">
+            <h2>נקודות שכדאי לשים לב אליהן</h2>
+            <ul>{personality.challenges.map((item) => <li key={item}>{item}</li>)}</ul>
+          </section>
+          <section className="quiz-quote quiz-result-section">
+            <h2>{quiz.publicQuoteTitle || 'המשפט שמסכם את הגישה'}</h2>
+            <blockquote>{personality.quote}</blockquote>
+          </section>
+        </>
+      )}
       <a className="button" href={`/quizzes/${quiz.slug}`}>{quiz.publicResultCta || 'ומה יצא לכם?'}</a>
     </article>
   );

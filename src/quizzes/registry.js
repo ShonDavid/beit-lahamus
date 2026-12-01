@@ -1,7 +1,8 @@
 import { relationshipPersonalityQuiz } from './relationshipPersonality.js';
 import { headOrHeartQuiz } from './headOrHeart.js';
+import { innerSelfFerretsQuiz } from './innerSelfFerrets.js';
 
-const quizzes = [relationshipPersonalityQuiz, headOrHeartQuiz];
+const quizzes = [relationshipPersonalityQuiz, headOrHeartQuiz, innerSelfFerretsQuiz];
 
 export function listQuizzes() {
   return quizzes;

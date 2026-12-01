@@ -1,6 +1,7 @@
 import { getAnswerById } from './scoring.js';
 
 export function buildShareMessage(quiz, personality, selectedAnswerIds = []) {
+  if (personality.shareMessage) return personality.shareMessage;
   if (quiz.shareMessageTemplate) {
     return quiz.shareMessageTemplate.replaceAll('{title}', personality.title);
   }

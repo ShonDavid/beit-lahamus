@@ -124,7 +124,38 @@ export function classifyPersonality(quiz, normalizedScores) {
   return { personality: best, distance: bestDistance };
 }
 
+export function allQuestionsAnswered(quiz, selectedAnswerIds = {}) {
+  return quiz.questions.every((question) => (
+    question.answers.some((answer) => answer.id === selectedAnswerIds[question.id])
+  ));
+}
+
+/**
+ * Final-question quizzes record every answer and classify from one mapped answer.
+ * Weighted quizzes keep the dimension path below.
+ */
+function scoreByFinalQuestion(quiz, selectedAnswerIds) {
+  const strategy = quiz.resultStrategy;
+  const question = quiz.questions.find((item) => item.id === strategy.questionId);
+  const decisiveAnswerId = question
+    ? selectedAnswerIds.find((id) => question.answers.some((answer) => answer.id === id)) || null
+    : null;
+  const personalityId = decisiveAnswerId ? strategy.answerToPersonality?.[decisiveAnswerId] : null;
+  const personality = quiz.personalities.find((item) => item.id === personalityId) || null;
+  return {
+    rawScores: {},
+    normalizedScores: {},
+    personality,
+    distance: 0,
+    selectedAnswerIds: [...selectedAnswerIds],
+    decisiveAnswerId,
+  };
+}
+
 export function scoreQuiz(quiz, selectedAnswerIds) {
+  if (quiz.resultStrategy?.type === 'finalQuestion') {
+    return scoreByFinalQuestion(quiz, selectedAnswerIds);
+  }
   const bounds = computeDimensionBounds(quiz);
   const rawScores = accumulateRawScores(quiz, selectedAnswerIds);
   const normalizedScores = normalizeScores(rawScores, bounds, quiz);

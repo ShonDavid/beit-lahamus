@@ -109,12 +109,15 @@ export async function downloadResultCard({ quiz, personality, siteUrl = 'beit-la
   }
 
   y += 24;
-  ctx.fillStyle = '#93703e';
-  ctx.font = '500 26px Heebo, Arial, sans-serif';
-  const quoteLines = wrapText(ctx, personality.quote, size - 96);
-  for (const line of quoteLines.slice(0, 3)) {
-    ctx.fillText(line, size - 48, y);
-    y += 38;
+  const quoteText = personality.quote || personality.conclusion || '';
+  if (quoteText) {
+    ctx.fillStyle = '#93703e';
+    ctx.font = '500 26px Heebo, Arial, sans-serif';
+    const quoteLines = wrapText(ctx, quoteText, size - 96);
+    for (const line of quoteLines.slice(0, 3)) {
+      ctx.fillText(line, size - 48, y);
+      y += 38;
+    }
   }
 
   ctx.fillStyle = '#173d36';

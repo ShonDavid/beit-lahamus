@@ -4,7 +4,9 @@
  */
 import { relationshipPersonalityQuiz } from '../src/quizzes/relationshipPersonality.js';
 import { headOrHeartQuiz } from '../src/quizzes/headOrHeart.js';
+import { innerSelfFerretsQuiz } from '../src/quizzes/innerSelfFerrets.js';
 import { enumeratePersonalityReachability, scoreQuiz } from '../src/quizzes/scoring.js';
+import { verifyFinalQuestionStrategy } from './verify-final-question.mjs';
 import { getQuizAllDimensions } from '../src/quizzes/dimensions.js';
 
 function validateQuiz(quiz, { lavaCheck = false } = {}) {
@@ -65,5 +67,11 @@ function validateQuiz(quiz, { lavaCheck = false } = {}) {
 
 validateQuiz(relationshipPersonalityQuiz, { lavaCheck: true });
 validateQuiz(headOrHeartQuiz);
+
+const finalQuestion = verifyFinalQuestionStrategy(innerSelfFerretsQuiz);
+console.log(`\n=== ${innerSelfFerretsQuiz.id} ===`);
+console.log(`Final-question combinations: ${finalQuestion.totals}`);
+console.log('Distribution:', finalQuestion.counts);
+console.log(`Validation passed for ${innerSelfFerretsQuiz.id}.`);
 
 console.log('\nAll quiz scoring validations passed.');
